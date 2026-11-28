@@ -1,0 +1,21 @@
+{
+  "name": "battery-passport-api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "types": "wrangler types",
+    "check": "tsc --noEmit",
+    "migrate:local": "wrangler d1 migrations apply battery-passport --local",
+    "seed:local": "wrangler d1 execute battery-passport --local --file=seed/seed.sql",
+    "dry-run": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "hono": "^4.10.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.51.0"
+  }
+}

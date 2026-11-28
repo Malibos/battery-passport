@@ -1,0 +1,412 @@
+openapi: 3.1.0
+info:
+  title: Battery Passport API
+  version: 0.1.0
+  description: >
+    Szkic REST API dla paszportu baterii EVENERGY (Cloudflare Workers + D1).
+    Wersja 1 — model firm, baterii i zdarzeń cyklu życia, w tym magazynowanie,
+    sprzedaż oraz recykling/unieszkodliwianie z lokalizacją i znacznikiem czasu.
+    Endpoint /reports/mass-balance jest szkicem bilansu masy (DENR-EMB / BDO),
+    nie zgłoszeniem urzędowym.
+servers:
+  - url: http://127.0.0.1:8787
+    description: wrangler dev (lokalnie)
+tags:
+  - name: companies
+  - name: batteries
+  - name: events
+  - name: reports
+paths:
+  /:
+    get:
+      summary: Metadane API
+      responses:
+        '200':
+          description: OK
+  /health:
+    get:
+      summary: Healthcheck
+      responses:
+        '200':
+          description: OK
+  /companies:
+    get:
+      tags: [companies]
+      summary: Lista firm
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: country
+          schema: { type: string }
+        - in: query
+          name: role
+          schema:
+            $ref: '#/components/schemas/CompanyRole'
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Company' }
+    post:
+      tags: [companies]
+      summary: Utwórz firmę
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CompanyInput' }
+      responses:
+        '201':
+          description: Utworzono
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Company' }
+        '400':
+          description: Błędne dane
+  /companies/{id}:
+    get:
+      tags: [companies]
+      summary: Firma
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Company' }
+        '404':
+          description: Nie znaleziono
+    put:
+      tags: [companies]
+      summary: Aktualizuj firmę
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CompanyInput' }
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Nie znaleziono
+    delete:
+      tags: [companies]
+      summary: Usuń firmę
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Usunięto
+        '404':
+          description: Nie znaleziono
+  /batteries:
+    get:
+      tags: [batteries]
+      summary: Lista baterii
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: chemistry
+          schema: { type: string }
+        - in: query
+          name: placing_on_market_company_id
+          schema: { type: string }
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Battery' }
+    post:
+      tags: [batteries]
+      summary: Utwórz baterię
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BatteryInput' }
+      responses:
+        '201':
+          description: Utworzono
+  /batteries/{id}:
+    get:
+      tags: [batteries]
+      summary: Bateria
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Nie znaleziono
+    put:
+      tags: [batteries]
+      summary: Aktualizuj baterię
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BatteryInput' }
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Nie znaleziono
+    delete:
+      tags: [batteries]
+      summary: Usuń baterię i jej zdarzenia
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Usunięto
+        '404':
+          description: Nie znaleziono
+  /events:
+    get:
+      tags: [events]
+      summary: Lista zdarzeń cyklu życia
+      parameters:
+        - in: query
+          name: battery_id
+          schema: { type: string }
+        - in: query
+          name: type
+          schema:
+            $ref: '#/components/schemas/EventType'
+        - in: query
+          name: actor_company_id
+          schema: { type: string }
+        - in: query
+          name: location
+          schema: { type: string }
+          description: Filtr LIKE po lokalizacji (magazyn, sprzedaż, recykling, unieszkodliwianie)
+        - in: query
+          name: from
+          schema: { type: string, format: date-time }
+        - in: query
+          name: to
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LifecycleEvent' }
+    post:
+      tags: [events]
+      summary: Dodaj zdarzenie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LifecycleEventInput' }
+      responses:
+        '201':
+          description: Utworzono
+        '400':
+          description: Błędne dane
+  /events/{id}:
+    get:
+      tags: [events]
+      summary: Zdarzenie
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Nie znaleziono
+    put:
+      tags: [events]
+      summary: Aktualizuj zdarzenie
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LifecycleEventInput' }
+      responses:
+        '200':
+          description: OK
+        '404':
+          description: Nie znaleziono
+    delete:
+      tags: [events]
+      summary: Usuń zdarzenie
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Usunięto
+        '404':
+          description: Nie znaleziono
+  /reports/mass-balance:
+    get:
+      tags: [reports]
+      summary: Szkic bilansu masy (DENR-EMB / BDO)
+      description: >
+        Agreguje mass_kg zdarzeń w okresie i opcjonalnie per firma.
+        Nie jest zgłoszeniem urzędowym — endpoint szkicowy.
+      parameters:
+        - in: query
+          name: from
+          schema: { type: string, format: date-time }
+        - in: query
+          name: to
+          schema: { type: string, format: date-time }
+        - in: query
+          name: company_id
+          schema: { type: string }
+      responses:
+        '200':
+          description: Szkic raportu
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stub: { type: boolean }
+                  purpose: { type: string }
+                  period:
+                    type: object
+                    properties:
+                      from: { type: string, nullable: true }
+                      to: { type: string, nullable: true }
+                  company_id: { type: string, nullable: true }
+                  by_type:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type: { $ref: '#/components/schemas/EventType' }
+                        company_id: { type: string, nullable: true }
+                        company_name: { type: string, nullable: true }
+                        event_count: { type: integer }
+                        mass_kg: { type: number }
+components:
+  parameters:
+    Id:
+      in: path
+      name: id
+      required: true
+      schema: { type: string }
+  schemas:
+    CompanyRole:
+      type: string
+      enum: [importer, manufacturer, distributor, collector, recycler, processor, transporter]
+    EventType:
+      type: string
+      enum: [import, storage, sale, collection, transport, treatment, recycling, disposal, export]
+    Company:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        country: { type: string }
+        tax_id: { type: string, nullable: true }
+        role: { $ref: '#/components/schemas/CompanyRole' }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    CompanyInput:
+      type: object
+      required: [name, country, role]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        country: { type: string }
+        tax_id: { type: string, nullable: true }
+        role: { $ref: '#/components/schemas/CompanyRole' }
+    Battery:
+      type: object
+      properties:
+        id: { type: string }
+        category: { type: string }
+        chemistry: { type: string }
+        composition:
+          type: object
+          additionalProperties: true
+        capacity_kwh: { type: number, nullable: true }
+        weight_kg: { type: number }
+        manufacturer: { type: string, nullable: true }
+        placing_on_market_company_id: { type: string, nullable: true }
+        placing_on_market_date: { type: string, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    BatteryInput:
+      type: object
+      required: [id, category, chemistry, weight_kg]
+      properties:
+        id: { type: string }
+        category: { type: string }
+        chemistry: { type: string }
+        composition:
+          type: object
+          additionalProperties: true
+        capacity_kwh: { type: number, nullable: true }
+        weight_kg: { type: number }
+        manufacturer: { type: string, nullable: true }
+        placing_on_market_company_id: { type: string, nullable: true }
+        placing_on_market_date: { type: string, nullable: true }
+    LifecycleEvent:
+      type: object
+      properties:
+        id: { type: string }
+        battery_id: { type: string }
+        type: { $ref: '#/components/schemas/EventType' }
+        location:
+          type: string
+          nullable: true
+          description: Lokalizacja magazynu, sprzedaży, recyklingu lub unieszkodliwiania
+        actor_company_id: { type: string, nullable: true }
+        mass_kg: { type: number, nullable: true }
+        occurred_at:
+          type: string
+          format: date-time
+          description: Znacznik czasu zdarzenia
+        document_ref: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    LifecycleEventInput:
+      type: object
+      required: [battery_id, type, occurred_at]
+      properties:
+        id: { type: string }
+        battery_id: { type: string }
+        type: { $ref: '#/components/schemas/EventType' }
+        location: { type: string, nullable: true }
+        actor_company_id: { type: string, nullable: true }
+        mass_kg: { type: number, nullable: true }
+        occurred_at: { type: string, format: date-time }
+        document_ref: { type: string, nullable: true }
+        notes: { type: string, nullable: true }

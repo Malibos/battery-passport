@@ -17,7 +17,7 @@ function DemoBanner({ lang }) {
   )
 }
 
-function Header({ lang, setLang }) {
+function Header({ lang }) {
   return (
     <header className="header">
       <NavLink to="/" className="brand">
@@ -29,14 +29,6 @@ function Header({ lang, setLang }) {
           <small>EVENERGY · {t(lang, 'concept')}</small>
         </div>
       </NavLink>
-      <button
-        className="lang-toggle"
-        type="button"
-        aria-label={t(lang, 'langAria')}
-        onClick={() => setLang(lang === 'pl' ? 'en' : 'pl')}
-      >
-        {t(lang, 'lang')}
-      </button>
     </header>
   )
 }
@@ -723,7 +715,7 @@ function Pilot({ lang }) {
 
 export default function App() {
   const [data, setData] = useState(null)
-  const [lang, setLangState] = useState(() => localStorage.getItem(LANG_KEY) || 'pl')
+  const [lang] = useState('pl')
   const [batteryId, setBatteryId] = useState(() => localStorage.getItem(LAST_BATTERY_KEY) || '')
   const [more, setMore] = useState(false)
   const [toast, setToast] = useState('')
@@ -767,7 +759,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Header lang={lang} setLang={setLangState} />
+      <Header lang={lang} />
       <DemoBanner lang={lang} />
       <Routes>
         <Route
