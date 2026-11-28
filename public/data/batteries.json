@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "demo": true,
+    "notice": {
+      "pl": "Dane przykładowe / Demo data — nie są to prawdziwe certyfikaty ani zgłoszenia DENR.",
+      "en": "Sample / demo data — not real certifications or DENR filings."
+    },
+    "owner": {
+      "name": "Arkadiusz Kwas",
+      "company": "EVENERGY ARKADIUSZ KWAS",
+      "concept": "Battery Flow PH"
+    }
+  },
+  "stages": [
+    {
+      "id": "port",
+      "order": 1,
+      "pl": "Port",
+      "en": "Port",
+      "hintPl": "Wjazd importowy, BOC",
+      "hintEn": "Import entry, Bureau of Customs"
+    },
+    {
+      "id": "retail",
+      "order": 2,
+      "pl": "Sprzedaż",
+      "en": "Retail",
+      "hintPl": "Dystrybucja / dealer EV",
+      "hintEn": "Distribution / EV dealer"
+    },
+    {
+      "id": "island",
+      "order": 3,
+      "pl": "Wyspa",
+      "en": "Island",
+      "hintPl": "Użytkownik końcowy",
+      "hintEn": "End user"
+    },
+    {
+      "id": "collector",
+      "order": 4,
+      "pl": "Zbierający",
+      "en": "Collector",
+      "hintPl": "Odbiór zużytych ogniw (M506)",
+      "hintEn": "Spent-cell collection (M506)"
+    },
+    {
+      "id": "sea",
+      "order": 5,
+      "pl": "Transport morski",
+      "en": "Sea transport",
+      "hintPl": "Przewóz między wyspami",
+      "hintEn": "Inter-island haulage"
+    },
+    {
+      "id": "yard",
+      "order": 6,
+      "pl": "Yard",
+      "en": "Yard",
+      "hintPl": "Konsolidacja",
+      "hintEn": "Consolidation"
+    },
+    {
+      "id": "manila",
+      "order": 7,
+      "pl": "Manila",
+      "en": "Manila",
+      "hintPl": "Obróbka / obiekt TSD",
+      "hintEn": "Treatment / TSD facility"
+    },
+    {
+      "id": "export",
+      "order": 8,
+      "pl": "Eksport",
+      "en": "Export",
+      "hintPl": "Black mass, konwencja bazylejska",
+      "hintEn": "Black mass, Basel Convention"
+    }
+  ],
+  "batteries": [
+    {
+      "id": "DEMO-BP-CEB-001",
+      "status": "in-use",
+      "currentStage": "island",
+      "general": {
+        "uniqueId": "DEMO-BP-CEB-001",
+        "manufacturer": "EVENERGY ARKADIUSZ KWAS (demo)",
+        "manufacturingPlace": "Katowice, Polska (przykład)",
+        "manufacturingDate": "2024-03-12",
+        "model": "EVN-LFP-400-BUS",
+        "category": "ev",
+        "categoryLabel": {
+          "pl": "Bateria EV (pojazdy elektryczne)",
+          "en": "EV battery"
+        },
+        "chemistry": "LFP",
+        "chemistryFull": "LiFePO₄",
+        "weightKg": 428,
+        "capacityKwh": 105.4,
+        "voltage": "614 V",
+        "form": "Moduł trakcyjny / traction pack"
+      },
+      "carbonFootprint": {
+        "class": "C",
+        "value": "68 kg CO₂e / kWh",
+        "declaration": "Wartość poglądowa na potrzeby demo. Brak zweryfikowanej deklaracji śladu węglowego.",
+        "declarationEn": "Illustrative demo value. No verified carbon-footprint declaration."
+      },
+      "materials": {
+        "composition": [
+          { "name": "Katoda LFP", "nameEn": "LFP cathode", "pct": 32 },
+          { "name": "Grafit / anoda", "nameEn": "Graphite / anode", "pct": 18 },
+          { "name": "Elektrolit", "nameEn": "Electrolyte", "pct": 12 },
+          { "name": "Aluminium / miedź", "nameEn": "Aluminium / copper", "pct": 22 },
+          { "name": "Obudowa i BMS", "nameEn": "Housing & BMS", "pct": 16 }
+        ],
+        "criticalRawMaterials": [
+          { "symbol": "Li", "name": "Lit", "nameEn": "Lithium", "pct": 1.1, "massG": 4708 },
+          { "symbol": "Co", "name": "Kobalt", "nameEn": "Cobalt", "pct": 0.0, "massG": 0 },
+          { "symbol": "Ni", "name": "Nikiel", "nameEn": "Nickel", "pct": 0.0, "massG": 0 },
+          { "symbol": "Pb", "name": "Ołów", "nameEn": "Lead", "pct": 0.0, "massG": 0 }
+        ]
+      },
+      "recycledContent": {
+        "cobalt": 0,
+        "lithium": 4,
+        "nickel": 0,
+        "lead": 0,
+        "note": "Udziały poglądowe. Brak certyfikatu recyklera.",
+        "noteEn": "Illustrative shares. No recycler certificate."
+      },
+      "performance": {
+        "ratedCapacityAh": 172,
+        "ratedCapacityKwh": 105.4,
+        "sohPct": 96,
+        "cycleCount": 412,
+        "expectedLifetimeCycles": 4000,
+        "expectedLifetimeYears": 10,
+        "internalResistance": "demo"
+      },
+      "dueDiligence": {
+        "summary": "Łańcuch dostaw w tym demo jest fikcyjny. Nie przedstawiamy audytu OECD, certyfikatów hut ani oświadczeń CSDDD.",
+        "summaryEn": "The supply chain in this demo is fictional. No OECD audit, smelter certificates or CSDDD statements are claimed.",
+        "origin": [
+          { "material": "Li", "source": "Koncentrat — źródło demo (Australia/Chile)" },
+          { "material": "FePO₄", "source": "Prekursor — źródło demo" }
+        ]
+      },
+      "dismantling": {
+        "voltageState": "Napięcie niebezpieczne do czasu rozładowania / High voltage until discharged",
+        "steps": [
+          "Odłączyć BMS i złącza HV.",
+          "Rozładować pack do stanu bezpiecznego.",
+          "Zdjąć obudowę, oddzielić moduły LFP.",
+          "Nie kruszyć ogniw mokrych — ryzyko HF."
+        ],
+        "stepsEn": [
+          "Disconnect BMS and HV connectors.",
+          "Discharge the pack to a safe state.",
+          "Remove housing, separate LFP modules.",
+          "Do not crush wet cells — HF risk."
+        ],
+        "ppe": "Rękawice izolacyjne, ochrona oczu, wentylacja."
+      },
+      "endOfLife": {
+        "collection": "Zbiórka przez lokalnego collector na wyspie; kod odpadu M506 (Li-ion).",
+        "collectionEn": "Island collector take-back; waste code M506 (Li-ion).",
+        "framework": ["RA 6969", "DAO 2013-22", "DENR-EMB", "Basel"],
+        "blackMassNote": "Końcowym krokiem przepływu jest eksport black mass, nie „utylizacja lokalna”."
+      },
+      "lifecycle": [
+        {
+          "stage": "port",
+          "date": "2024-06-02",
+          "location": "Port of Cebu, PH",
+          "actor": "BOC · importer (demo)",
+          "massKg": 428,
+          "status": "done",
+          "note": "Wjazd importowy. SAD/BOC — rekord poglądowy."
+        },
+        {
+          "stage": "retail",
+          "date": "2024-06-18",
+          "location": "Cebu City, PH",
+          "actor": "Dealer EV (demo)",
+          "massKg": 428,
+          "status": "done",
+          "note": "Montaż w autobusie elektrycznym."
+        },
+        {
+          "stage": "island",
+          "date": "2024-07-01",
+          "location": "Bantayan Island, Cebu, PH",
+          "actor": "Operator floty (użytkownik końcowy)",
+          "massKg": 428,
+          "status": "current",
+          "note": "W eksploatacji. SoH 96%."
+        },
+        {
+          "stage": "collector",
+          "date": null,
+          "location": "Bantayan / Cebu",
+          "actor": "Collector (plan)",
+          "massKg": 428,
+          "status": "planned",
+          "note": "Odbiór po EOS — odpad niebezpieczny M506."
+        },
+        {
+          "stage": "sea",
+          "date": null,
+          "location": "Cebu → Manila",
+          "actor": "Armator (plan)",
+          "massKg": 428,
+          "status": "planned",
+          "note": "Transport morski zużytych ogniw."
+        },
+        {
+          "stage": "yard",
+          "date": null,
+          "location": "Manila yard (konsolidacja)",
+          "actor": "Operator yard (plan)",
+          "massKg": 428,
+          "status": "planned",
+          "note": "Konsolidacja partii przed TSD."
+        },
+        {
+          "stage": "manila",
+          "date": null,
+          "location": "Metro Manila, TSD (demo)",
+          "actor": "Obiekt TSD (plan)",
+          "massKg": 428,
+          "status": "planned",
+          "note": "Obróbka / rozbiórka. DENR-EMB."
+        },
+        {
+          "stage": "export",
+          "date": null,
+          "location": "Eksport black mass (demo)",
+          "actor": "Eksporter / recykler (plan)",
+          "massKg": 190,
+          "status": "planned",
+          "note": "Basel: transgraniczny wywóz black mass."
+        }
+      ]
+    },
+    {
+      "id": "DEMO-BP-CEB-002",
+      "status": "collected",
+      "currentStage": "collector",
+      "general": {
+        "uniqueId": "DEMO-BP-CEB-002",
+        "manufacturer": "EVENERGY ARKADIUSZ KWAS (demo)",
+        "manufacturingPlace": "Katowice, Polska (przykład)",
+        "manufacturingDate": "2023-11-08",
+        "model": "EVN-NMC-72-VAN",
+        "category": "ev",
+        "categoryLabel": {
+          "pl": "Bateria EV (van dostawczy)",
+          "en": "EV battery (delivery van)"
+        },
+        "chemistry": "NMC",
+        "chemistryFull": "NMC 622",
+        "weightKg": 312,
+        "capacityKwh": 72.0,
+        "voltage": "355 V",
+        "form": "Pack podłogowy"
+      },
+      "carbonFootprint": {
+        "class": "D",
+        "value": "82 kg CO₂e / kWh",
+        "declaration": "Wartość poglądowa na potrzeby demo. Brak zweryfikowanej deklaracji śladu węglowego.",
+        "declarationEn": "Illustrative demo value. No verified carbon-footprint declaration."
+      },
+      "materials": {
+        "composition": [
+          { "name": "Katoda NMC", "nameEn": "NMC cathode", "pct": 28 },
+          { "name": "Grafit / anoda", "nameEn": "Graphite / anode", "pct": 16 },
+          { "name": "Elektrolit", "nameEn": "Electrolyte", "pct": 14 },
+          { "name": "Aluminium / miedź", "nameEn": "Aluminium / copper", "pct": 24 },
+          { "name": "Obudowa i BMS", "nameEn": "Housing & BMS", "pct": 18 }
+        ],
+        "criticalRawMaterials": [
+          { "symbol": "Li", "name": "Lit", "nameEn": "Lithium", "pct": 1.8, "massG": 5616 },
+          { "symbol": "Co", "name": "Kobalt", "nameEn": "Cobalt", "pct": 4.2, "massG": 13104 },
+          { "symbol": "Ni", "name": "Nikiel", "nameEn": "Nickel", "pct": 12.1, "massG": 37752 },
+          { "symbol": "Pb", "name": "Ołów", "nameEn": "Lead", "pct": 0.0, "massG": 0 }
+        ]
+      },
+      "recycledContent": {
+        "cobalt": 12,
+        "lithium": 6,
+        "nickel": 8,
+        "lead": 0,
+        "note": "Udziały poglądowe. Brak certyfikatu recyklera.",
+        "noteEn": "Illustrative shares. No recycler certificate."
+      },
+      "performance": {
+        "ratedCapacityAh": 203,
+        "ratedCapacityKwh": 72.0,
+        "sohPct": 71,
+        "cycleCount": 2180,
+        "expectedLifetimeCycles": 2500,
+        "expectedLifetimeYears": 8,
+        "internalResistance": "demo"
+      },
+      "dueDiligence": {
+        "summary": "Łańcuch dostaw w tym demo jest fikcyjny. Nie przedstawiamy audytu OECD, certyfikatów hut ani oświadczeń CSDDD.",
+        "summaryEn": "The supply chain in this demo is fictional. No OECD audit, smelter certificates or CSDDD statements are claimed.",
+        "origin": [
+          { "material": "Co", "source": "Koncentrat — źródło demo (nie certyfikowane)" },
+          { "material": "Ni", "source": "Matte — źródło demo" },
+          { "material": "Li", "source": "Sól litu — źródło demo" }
+        ]
+      },
+      "dismantling": {
+        "voltageState": "Napięcie niebezpieczne do czasu rozładowania / High voltage until discharged",
+        "steps": [
+          "Kwarantanna termiczna 24 h.",
+          "Rozładowanie kontrolowane.",
+          "Demontaż modułów NMC osobno od LFP.",
+          "Oznakować jako M506 — nie mieszać z Pb-acid."
+        ],
+        "stepsEn": [
+          "24 h thermal quarantine.",
+          "Controlled discharge.",
+          "Dismantle NMC modules separately from LFP.",
+          "Mark as M506 — do not mix with Pb-acid."
+        ],
+        "ppe": "Ochrona chemiczna, detektor lotnych, rękawice HV."
+      },
+      "endOfLife": {
+        "collection": "Przejęte przez collector; kod M506. Dalszy rejs na yard w Manili.",
+        "collectionEn": "Taken by collector; code M506. Next: Manila yard.",
+        "framework": ["RA 6969", "DAO 2013-22", "DENR-EMB", "Basel"],
+        "blackMassNote": "Końcowym krokiem przepływu jest eksport black mass."
+      },
+      "lifecycle": [
+        {
+          "stage": "port",
+          "date": "2023-12-14",
+          "location": "Port of Cebu, PH",
+          "actor": "BOC · importer (demo)",
+          "massKg": 312,
+          "status": "done",
+          "note": "Import EV van pack."
+        },
+        {
+          "stage": "retail",
+          "date": "2024-01-09",
+          "location": "Mandaue, Cebu",
+          "actor": "Dealer EV (demo)",
+          "massKg": 312,
+          "status": "done",
+          "note": "Sprzedaż flocie logistycznej."
+        },
+        {
+          "stage": "island",
+          "date": "2024-01-20",
+          "location": "Mactan, PH",
+          "actor": "Użytkownik końcowy",
+          "massKg": 312,
+          "status": "done",
+          "note": "Eksploatacja do SoH 71%."
+        },
+        {
+          "stage": "collector",
+          "date": "2026-09-03",
+          "location": "Mactan collection point",
+          "actor": "Collector kooperatywa (demo)",
+          "massKg": 308,
+          "status": "current",
+          "note": "Odbiór EOS. Ubytek 4 kg (obudowa). M506."
+        },
+        {
+          "stage": "sea",
+          "date": null,
+          "location": "Cebu → Manila",
+          "actor": "Armator (plan)",
+          "massKg": 308,
+          "status": "planned",
+          "note": "Czekanie na wsad morski."
+        },
+        {
+          "stage": "yard",
+          "date": null,
+          "location": "Manila yard",
+          "actor": "Operator yard (plan)",
+          "massKg": 308,
+          "status": "planned",
+          "note": "Konsolidacja."
+        },
+        {
+          "stage": "manila",
+          "date": null,
+          "location": "Metro Manila TSD (demo)",
+          "actor": "Obiekt TSD (plan)",
+          "massKg": 308,
+          "status": "planned",
+          "note": "Obróbka NMC."
+        },
+        {
+          "stage": "export",
+          "date": null,
+          "location": "Eksport black mass (demo)",
+          "actor": "Eksporter (plan)",
+          "massKg": 145,
+          "status": "planned",
+          "note": "Basel — black mass."
+        }
+      ]
+    },
+    {
+      "id": "DEMO-BP-MNL-003",
+      "status": "yard",
+      "currentStage": "yard",
+      "general": {
+        "uniqueId": "DEMO-BP-MNL-003",
+        "manufacturer": "EVENERGY ARKADIUSZ KWAS (demo)",
+        "manufacturingPlace": "Katowice, Polska (przykład)",
+        "manufacturingDate": "2022-08-21",
+        "model": "EVN-LFP-ESS-250",
+        "category": "industrial",
+        "categoryLabel": {
+          "pl": "Bateria przemysłowa > 2 kWh (magazyn energii)",
+          "en": "Industrial battery > 2 kWh (energy storage)"
+        },
+        "chemistry": "LFP",
+        "chemistryFull": "LiFePO₄",
+        "weightKg": 1680,
+        "capacityKwh": 250.0,
+        "voltage": "768 V",
+        "form": "Kontener ESS"
+      },
+      "carbonFootprint": {
+        "class": "B",
+        "value": "54 kg CO₂e / kWh",
+        "declaration": "Wartość poglądowa na potrzeby demo. Brak zweryfikowanej deklaracji śladu węglowego.",
+        "declarationEn": "Illustrative demo value. No verified carbon-footprint declaration."
+      },
+      "materials": {
+        "composition": [
+          { "name": "Katoda LFP", "nameEn": "LFP cathode", "pct": 34 },
+          { "name": "Grafit / anoda", "nameEn": "Graphite / anode", "pct": 17 },
+          { "name": "Elektrolit", "nameEn": "Electrolyte", "pct": 11 },
+          { "name": "Aluminium / miedź", "nameEn": "Aluminium / copper", "pct": 20 },
+          { "name": "Obudowa / HVAC / BMS", "nameEn": "Housing / HVAC / BMS", "pct": 18 }
+        ],
+        "criticalRawMaterials": [
+          { "symbol": "Li", "name": "Lit", "nameEn": "Lithium", "pct": 1.2, "massG": 20160 },
+          { "symbol": "Co", "name": "Kobalt", "nameEn": "Cobalt", "pct": 0.0, "massG": 0 },
+          { "symbol": "Ni", "name": "Nikiel", "nameEn": "Nickel", "pct": 0.0, "massG": 0 },
+          { "symbol": "Pb", "name": "Ołów", "nameEn": "Lead", "pct": 0.0, "massG": 0 }
+        ]
+      },
+      "recycledContent": {
+        "cobalt": 0,
+        "lithium": 8,
+        "nickel": 0,
+        "lead": 0,
+        "note": "Udziały poglądowe. Brak certyfikatu recyklera.",
+        "noteEn": "Illustrative shares. No recycler certificate."
+      },
+      "performance": {
+        "ratedCapacityAh": 326,
+        "ratedCapacityKwh": 250.0,
+        "sohPct": 64,
+        "cycleCount": 5400,
+        "expectedLifetimeCycles": 6000,
+        "expectedLifetimeYears": 12,
+        "internalResistance": "demo"
+      },
+      "dueDiligence": {
+        "summary": "Łańcuch dostaw w tym demo jest fikcyjny. Nie przedstawiamy audytu OECD, certyfikatów hut ani oświadczeń CSDDD.",
+        "summaryEn": "The supply chain in this demo is fictional. No OECD audit, smelter certificates or CSDDD statements are claimed.",
+        "origin": [
+          { "material": "Li", "source": "Koncentrat — źródło demo" },
+          { "material": "FePO₄", "source": "Prekursor — źródło demo" }
+        ]
+      },
+      "dismantling": {
+        "voltageState": "Wysokie napięcie systemu ESS. Wymagany lock-out.",
+        "steps": [
+          "Izolacja DC i uziemienie.",
+          "Demontaż szaf rack.",
+          "Segregacja ogniw LFP od elektroniki mocy.",
+          "Kontener HVAC traktować osobno (nie M506)."
+        ],
+        "stepsEn": [
+          "DC isolation and earthing.",
+          "Dismantle rack cabinets.",
+          "Segregate LFP cells from power electronics.",
+          "Treat HVAC container separately (not M506)."
+        ],
+        "ppe": "HV, ochrona łukowa, procedury TSD."
+      },
+      "endOfLife": {
+        "collection": "Konsolidacja na yardzie w Manili przed TSD. M506.",
+        "collectionEn": "Consolidated at Manila yard before TSD. M506.",
+        "framework": ["RA 6969", "DAO 2013-22", "DENR-EMB", "Basel"],
+        "blackMassNote": "Po TSD: eksport black mass (krok końcowy)."
+      },
+      "lifecycle": [
+        {
+          "stage": "port",
+          "date": "2022-10-05",
+          "location": "Port of Manila, PH",
+          "actor": "BOC · importer (demo)",
+          "massKg": 1680,
+          "status": "done",
+          "note": "Import ESS > 2 kWh."
+        },
+        {
+          "stage": "retail",
+          "date": "2022-10-28",
+          "location": "Quezon City",
+          "actor": "Integrator ESS (demo)",
+          "massKg": 1680,
+          "status": "done",
+          "note": "Sprzedaż projektowa."
+        },
+        {
+          "stage": "island",
+          "date": "2022-11-12",
+          "location": "Palawan (mikro-sieć, demo)",
+          "actor": "Operator mikro-sieci",
+          "massKg": 1680,
+          "status": "done",
+          "note": "Praca wyspowa 4 lata."
+        },
+        {
+          "stage": "collector",
+          "date": "2026-04-16",
+          "location": "Palawan collection",
+          "actor": "Collector (demo)",
+          "massKg": 1665,
+          "status": "done",
+          "note": "EOS. M506."
+        },
+        {
+          "stage": "sea",
+          "date": "2026-05-02",
+          "location": "Palawan → Manila",
+          "actor": "Armator (demo)",
+          "massKg": 1665,
+          "status": "done",
+          "note": "Rejs konsolidacyjny."
+        },
+        {
+          "stage": "yard",
+          "date": "2026-05-11",
+          "location": "Manila yard",
+          "actor": "Operator yard (demo)",
+          "massKg": 1665,
+          "status": "current",
+          "note": "Konsolidacja partii TSD."
+        },
+        {
+          "stage": "manila",
+          "date": null,
+          "location": "Metro Manila TSD (demo)",
+          "actor": "Obiekt TSD (plan)",
+          "massKg": 1665,
+          "status": "planned",
+          "note": "Oczekuje slotu TSD."
+        },
+        {
+          "stage": "export",
+          "date": null,
+          "location": "Eksport black mass (demo)",
+          "actor": "Eksporter (plan)",
+          "massKg": 740,
+          "status": "planned",
+          "note": "Basel — black mass."
+        }
+      ]
+    },
+    {
+      "id": "DEMO-BP-EXP-004",
+      "status": "export",
+      "currentStage": "export",
+      "general": {
+        "uniqueId": "DEMO-BP-EXP-004",
+        "manufacturer": "EVENERGY ARKADIUSZ KWAS (demo)",
+        "manufacturingPlace": "Katowice, Polska (przykład)",
+        "manufacturingDate": "2021-05-03",
+        "model": "EVN-LFP-LMT-3",
+        "category": "lmt",
+        "categoryLabel": {
+          "pl": "LMT — lekkie środki transportu (e-trike)",
+          "en": "LMT — light means of transport (e-trike)"
+        },
+        "chemistry": "LFP",
+        "chemistryFull": "LiFePO₄",
+        "weightKg": 38,
+        "capacityKwh": 3.2,
+        "voltage": "72 V",
+        "form": "Wymienny pack"
+      },
+      "carbonFootprint": {
+        "class": "C",
+        "value": "61 kg CO₂e / kWh",
+        "declaration": "Wartość poglądowa na potrzeby demo. Brak zweryfikowanej deklaracji śladu węglowego.",
+        "declarationEn": "Illustrative demo value. No verified carbon-footprint declaration."
+      },
+      "materials": {
+        "composition": [
+          { "name": "Katoda LFP", "nameEn": "LFP cathode", "pct": 30 },
+          { "name": "Grafit / anoda", "nameEn": "Graphite / anode", "pct": 19 },
+          { "name": "Elektrolit", "nameEn": "Electrolyte", "pct": 13 },
+          { "name": "Aluminium / miedź", "nameEn": "Aluminium / copper", "pct": 21 },
+          { "name": "Obudowa i BMS", "nameEn": "Housing & BMS", "pct": 17 }
+        ],
+        "criticalRawMaterials": [
+          { "symbol": "Li", "name": "Lit", "nameEn": "Lithium", "pct": 1.0, "massG": 380 },
+          { "symbol": "Co", "name": "Kobalt", "nameEn": "Cobalt", "pct": 0.0, "massG": 0 },
+          { "symbol": "Ni", "name": "Nikiel", "nameEn": "Nickel", "pct": 0.0, "massG": 0 },
+          { "symbol": "Pb", "name": "Ołów", "nameEn": "Lead", "pct": 0.0, "massG": 0 }
+        ]
+      },
+      "recycledContent": {
+        "cobalt": 0,
+        "lithium": 5,
+        "nickel": 0,
+        "lead": 0,
+        "note": "Udziały poglądowe. Brak certyfikatu recyklera.",
+        "noteEn": "Illustrative shares. No recycler certificate."
+      },
+      "performance": {
+        "ratedCapacityAh": 44,
+        "ratedCapacityKwh": 3.2,
+        "sohPct": 48,
+        "cycleCount": 3100,
+        "expectedLifetimeCycles": 3000,
+        "expectedLifetimeYears": 6,
+        "internalResistance": "demo"
+      },
+      "dueDiligence": {
+        "summary": "Łańcuch dostaw w tym demo jest fikcyjny. Nie przedstawiamy audytu OECD, certyfikatów hut ani oświadczeń CSDDD.",
+        "summaryEn": "The supply chain in this demo is fictional. No OECD audit, smelter certificates or CSDDD statements are claimed.",
+        "origin": [{ "material": "Li", "source": "Koncentrat — źródło demo" }]
+      },
+      "dismantling": {
+        "voltageState": "Niskie / średnie napięcie LMT. Nadal ryzyko termiczne.",
+        "steps": [
+          "Wyjąć pack z e-trike.",
+          "Rozładować, zdjąć BMS.",
+          "Ogniwa do strumienia LFP (M506).",
+          "Obudowa tworzywowa — nie mylić z EPR opakowań."
+        ],
+        "stepsEn": [
+          "Remove pack from e-trike.",
+          "Discharge, remove BMS.",
+          "Cells into LFP stream (M506).",
+          "Plastic housing — do not confuse with packaging EPR."
+        ],
+        "ppe": "Rękawice, ochrona oczu."
+      },
+      "endOfLife": {
+        "collection": "Pełna pętla demo: TSD zakończone, black mass na eksporcie.",
+        "collectionEn": "Full demo loop: TSD done, black mass at export.",
+        "framework": ["RA 6969", "DAO 2013-22", "DENR-EMB", "Basel"],
+        "blackMassNote": "Krok końcowy: eksport black mass (Basel)."
+      },
+      "lifecycle": [
+        {
+          "stage": "port",
+          "date": "2021-07-19",
+          "location": "Port of Cebu, PH",
+          "actor": "BOC · importer (demo)",
+          "massKg": 38,
+          "status": "done",
+          "note": "Import pack LMT."
+        },
+        {
+          "stage": "retail",
+          "date": "2021-08-02",
+          "location": "Cebu City",
+          "actor": "Sklep e-trike (demo)",
+          "massKg": 38,
+          "status": "done",
+          "note": "Sprzedaż detaliczna."
+        },
+        {
+          "stage": "island",
+          "date": "2021-08-04",
+          "location": "Bohol, PH",
+          "actor": "Kierowca e-trike",
+          "massKg": 38,
+          "status": "done",
+          "note": "Użytkowanie ~5 lat."
+        },
+        {
+          "stage": "collector",
+          "date": "2026-01-14",
+          "location": "Tagbilaran collection",
+          "actor": "Collector (demo)",
+          "massKg": 37,
+          "status": "done",
+          "note": "M506."
+        },
+        {
+          "stage": "sea",
+          "date": "2026-01-28",
+          "location": "Bohol → Manila",
+          "actor": "Armator (demo)",
+          "massKg": 37,
+          "status": "done",
+          "note": "Wsad zbiorczy."
+        },
+        {
+          "stage": "yard",
+          "date": "2026-02-03",
+          "location": "Manila yard",
+          "actor": "Operator yard (demo)",
+          "massKg": 37,
+          "status": "done",
+          "note": "Konsolidacja LMT."
+        },
+        {
+          "stage": "manila",
+          "date": "2026-03-20",
+          "location": "Metro Manila TSD (demo)",
+          "actor": "Obiekt TSD (demo)",
+          "massKgIn": 37,
+          "massKgOut": 16,
+          "massKg": 16,
+          "status": "done",
+          "note": "Obróbka → black mass 16 kg. Nie jest to recykler UE."
+        },
+        {
+          "stage": "export",
+          "date": "2026-04-08",
+          "location": "Eksport black mass (demo, Basel)",
+          "actor": "Eksporter (demo)",
+          "massKg": 16,
+          "status": "current",
+          "note": "Krok końcowy przepływu: wywóz black mass. Brak prawdziwego notyfikacji bazylejskiej."
+        }
+      ]
+    }
+  ]
+}
