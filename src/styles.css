@@ -127,17 +127,6 @@ img {
   text-transform: uppercase;
 }
 
-.lang-toggle {
-  min-width: 48px;
-  min-height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--elev);
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 13px;
-}
-
 .demo-banner {
   display: flex;
   gap: 8px;
